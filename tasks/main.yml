@@ -1,9 +1,16 @@
 ---
-- name: Include OS-specific variables.
-  include_vars: "{{ ansible_distribution }}.yml"
+- name: Include OS-specific variables
+  ansible.builtin.include_vars: "{{ lookup('first_found', os_vars_params) }}"
+  vars:
+    os_vars_params:
+      files:
+        - "{{ ansible_distribution }}-{{ ansible_distribution_version }}.yml"
+        - "{{ ansible_distribution }}.yml"
+      paths:
+        - vars
 
-- name: Inlcude tasks
-  include_tasks: "{{ task_name }}"
+- name: Include installation tasks
+  ansible.builtin.include_tasks: "{{ task_name }}"
   loop:
     - install.yml
   loop_control:

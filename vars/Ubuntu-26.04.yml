@@ -1,0 +1,10 @@
+---
+add_repository_module: apt_repository
+
+shells:
+  ash:
+    package_name: dash
+  dash:
+    package_name: dash
+  zsh:
+    package_name: zsh

@@ -1,25 +1,31 @@
+---
 galaxy_info:
   author: Alex V Kotelnikov
   description: Ansible role for install operation system shell's
   license: "license (Apache)"
 
-  min_ansible_version: 2.4
+  min_ansible_version: "2.4"
+
+  namespace: gudron
+  role_name: shells
 
   platforms:
     - name: Ubuntu
       versions:
+        - 26.04
         - 18.04
         - 16.04
     - name: Debian
       versions:
         - 8.0
-        - 9.0  
+        - 9.0
+        - 13
     - name: Alpine
       versions:
         - 3.11
   galaxy_tags:
     - shell
-    - linux shell
+    - linux
     - ash
     - zsh
 
