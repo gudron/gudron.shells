@@ -14,6 +14,19 @@ Role Variables
 
   Full example: [defaults/main.yml](defaults/main.yml).
 
+Supported platforms
+-------------------
+
+The role is automatically tested with Molecule (docker driver) on the
+following platforms:
+
+  * Ubuntu 24.04, 26.04
+  * Debian 12, 13
+
+Legacy platforms still listed in `meta/main.yml` (Ubuntu 16.04/18.04,
+Debian 8/9, Alpine 3.11) are end-of-life and are no longer covered by
+automated tests.
+
 Instalation
 -----------
 
