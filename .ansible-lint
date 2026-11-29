@@ -1,0 +1,7 @@
+---
+# The galaxy meta schema bundled with ansible-lint 6.x is outdated: its
+# platform version enums end at Ubuntu lunar / Debian trixie codenames,
+# so real releases like Ubuntu 26.04 cannot validate. The metadata
+# itself is correct, so the schema[meta] check is skipped.
+skip_list:
+  - schema[meta]

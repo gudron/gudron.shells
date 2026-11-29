@@ -1,0 +1,52 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: true
+  vars:
+    # Falls back to the role default when the group does not override it
+    checked_shells: "{{ to_install | default(['ash']) }}"
+  tasks:
+    - name: Include OS-specific variables
+      ansible.builtin.include_vars: "{{ lookup('first_found', os_vars_params) }}"
+      vars:
+        os_vars_params:
+          files:
+            - "{{ ansible_distribution }}-{{ ansible_distribution_version }}.yml"
+            - "{{ ansible_distribution }}.yml"
+          paths:
+            - "{{ playbook_dir }}/../../vars"
+
+    - name: Gather facts about installed packages
+      ansible.builtin.package_facts:
+
+    - name: Assert shell packages are installed
+      ansible.builtin.assert:
+        that:
+          - shells[shell].package_name in ansible_facts.packages
+        fail_msg: >-
+          Package {{ shells[shell].package_name }} for shell {{ shell }}
+          is not installed
+        success_msg: >-
+          Package {{ shells[shell].package_name }} for shell {{ shell }}
+          is installed
+      loop: "{{ checked_shells }}"
+      loop_control:
+        loop_var: shell
+        label: "{{ shell }}"
+
+    - name: Run each installed shell with a no-op command
+      ansible.builtin.command: "{{ shells[item].package_name }} -c true"
+      loop: "{{ checked_shells }}"
+      register: shell_runs
+      changed_when: false
+      failed_when: false
+
+    - name: Assert shell binaries are available and runnable
+      ansible.builtin.assert:
+        that:
+          - item.rc == 0
+        fail_msg: "Binary for shell {{ item.item }} is not runnable"
+        success_msg: "Binary for shell {{ item.item }} is runnable"
+      loop: "{{ shell_runs.results }}"
+      loop_control:
+        label: "{{ item.item }}"

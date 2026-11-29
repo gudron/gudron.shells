@@ -1,0 +1,38 @@
+---
+dependency:
+  name: galaxy
+driver:
+  name: docker
+platforms:
+  - name: ubuntu-2404
+    image: ubuntu:24.04
+    pre_build_image: true
+    groups:
+      - shell_ash
+  - name: ubuntu-2604
+    image: ubuntu:26.04
+    pre_build_image: true
+    groups:
+      - shell_multi
+  - name: debian-12
+    image: debian:12
+    pre_build_image: true
+    groups:
+      - shell_multi
+  - name: debian-13
+    image: debian:13
+    pre_build_image: true
+    groups:
+      - shell_ash
+provisioner:
+  name: ansible
+  inventory:
+    group_vars:
+      # Hosts of this group get the role defaults (to_install: [ash])
+      shell_ash: {}
+      shell_multi:
+        to_install:
+          - dash
+          - zsh
+verifier:
+  name: ansible
