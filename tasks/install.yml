@@ -1,8 +1,8 @@
 ---
-- name: Inlcude tasks
-  include_tasks: "install/install.yml"
+- name: Include installation tasks for each shell
+  ansible.builtin.include_tasks: "install/install.yml"
   loop: "{{ to_install }}"
-  when: 
+  when:
     - shell not in ['true', 'false']
   loop_control:
     loop_var: shell
