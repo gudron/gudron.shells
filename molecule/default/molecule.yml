@@ -28,10 +28,15 @@ provisioner:
   name: ansible
   inventory:
     group_vars:
-      # Hosts of this group get the role defaults (to_install: [ash])
-      shell_ash: {}
+      # The ash shell needs an extra repository on Ubuntu; bash is
+      # preinstalled in the base image and must stay idempotent
+      shell_ash:
+        to_install:
+          - ash
+          - bash
       shell_multi:
         to_install:
+          - bash
           - dash
           - zsh
 verifier:

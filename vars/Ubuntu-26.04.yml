@@ -4,6 +4,8 @@ add_repository_module: apt_repository
 shells:
   ash:
     package_name: dash
+  bash:
+    package_name: bash
   dash:
     package_name: dash
   zsh:

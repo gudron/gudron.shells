@@ -10,9 +10,16 @@ Role Variables
   * `to_install: list`
     List of shell's where the environment will be prepared.
 
-    Currently supported: `zsh`, `ash/dash`
+    Currently supported: `bash`, `zsh`, `ash/dash`
 
   Full example: [defaults/main.yml](defaults/main.yml).
+
+Shells that are preinstalled in the base OS (for example, `bash` on
+minimal Ubuntu/Debian installations) are handled idempotently: the
+installation goes through `ansible.builtin.package` with
+`state: present`, so an already installed shell is a no-op. A missing
+`repository_name` does not break the installation — the repository
+task is skipped when `repository_name` is not defined.
 
 Supported platforms
 -------------------

@@ -2,6 +2,8 @@
 add_repository_module: apt_repository
 
 shells:
+  bash:
+    package_name: bash
   dash:
     package_name: dash
   ash:
