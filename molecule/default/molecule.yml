@@ -28,20 +28,24 @@ provisioner:
   name: ansible
   inventory:
     group_vars:
-      # The ash shell needs an extra repository on Ubuntu
+      # The ash and fish shells need an extra repository on Ubuntu
       shell_ash:
         to_install:
           - ash
           - bash
+          - fish
       # ash exercises the ash-to-dash package mapping (Debian and
       # Ubuntu 26.04); bash is preinstalled in the base image and must
-      # stay idempotent; sh exercises a packaged shell; true exercises
-      # a service shell (no package, no repository)
+      # stay idempotent; fish comes from the Ubuntu universe component
+      # and exercises registration in /etc/shells; sh exercises a
+      # packaged shell; true exercises a service shell (no package,
+      # no repository)
       shell_multi:
         to_install:
           - ash
           - bash
           - dash
+          - fish
           - zsh
           - sh
           - "true"

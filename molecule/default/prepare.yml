@@ -5,9 +5,11 @@
   tasks:
     # Base images do not ship Python; raw is used because no Python
     # interpreter is available on the targets yet
+    # gpg is required by apt_repository for repository keys; minimal
+    # ubuntu images do not ship it
     - name: Install Python interpreter and APT bindings
       ansible.builtin.raw: >-
         apt-get update &&
         DEBIAN_FRONTEND=noninteractive apt-get install -y
-        python3 python3-apt sudo
+        python3 python3-apt gpg sudo
       changed_when: false

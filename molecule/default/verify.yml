@@ -37,6 +37,34 @@
       when:
         - shells_installer_catalog[shell].package_name is defined
 
+    - name: Read the /etc/shells file
+      ansible.builtin.slurp:
+        path: /etc/shells
+      register: etc_shells
+
+    # Shells provided by the base system (entries without
+    # package_name) are not subject to registration
+    - name: Assert packaged shells are registered in /etc/shells
+      ansible.builtin.assert:
+        that:
+          - >-
+            shells_installer_catalog[shell].bin_path
+            in (etc_shells.content | b64decode).splitlines()
+        fail_msg: >-
+          Shell {{ shell }} binary
+          {{ shells_installer_catalog[shell].bin_path }}
+          is not registered in /etc/shells
+        success_msg: >-
+          Shell {{ shell }} binary
+          {{ shells_installer_catalog[shell].bin_path }}
+          is registered in /etc/shells
+      loop: "{{ checked_shells }}"
+      loop_control:
+        loop_var: shell
+        label: "{{ shell }}"
+      when:
+        - shells_installer_catalog[shell].package_name is defined
+
     - name: Run each shell binary with a no-op command
       ansible.builtin.command: "{{ shells_installer_catalog[item].bin_path }} -c true"
       loop: "{{ checked_shells }}"
