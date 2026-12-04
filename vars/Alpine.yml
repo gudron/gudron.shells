@@ -1,12 +1,22 @@
 ---
 add_repository_module: apk
 
-shells:
-  dash:
-    package_name: ash
-  bash:
-    package_name: bash
+shells_installer_catalog:
+  # Entries without package_name are provided by the busybox base
+  # system and need no package installation
   ash:
-    package_name: ash
+    bin_path: /bin/ash
+  bash:
+    bin_path: /bin/bash
+    package_name: bash
+  dash:
+    bin_path: /bin/ash
+  "false":
+    bin_path: /bin/false
+  sh:
+    bin_path: /bin/sh
+  "true":
+    bin_path: /bin/true
   zsh:
+    bin_path: /bin/zsh
     package_name: zsh

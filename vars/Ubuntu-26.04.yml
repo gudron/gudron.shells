@@ -1,12 +1,25 @@
 ---
 add_repository_module: apt_repository
 
-shells:
+shells_installer_catalog:
+  # The ash package does not exist in Ubuntu 26.04 repositories, so
+  # ash maps to its direct descendant dash
   ash:
+    bin_path: /bin/dash
     package_name: dash
   bash:
+    bin_path: /bin/bash
     package_name: bash
   dash:
+    bin_path: /bin/dash
     package_name: dash
+  "false":
+    bin_path: /bin/false
+  sh:
+    bin_path: /bin/sh
+    package_name: dash
+  "true":
+    bin_path: /bin/true
   zsh:
+    bin_path: /bin/zsh
     package_name: zsh

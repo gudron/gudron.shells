@@ -1,12 +1,25 @@
 ---
 add_repository_module: apt_repository
 
-shells:
+shells_installer_catalog:
+  # On Debian the ash shell is provided by the dash package: dash is
+  # the direct descendant of the original ash
+  ash:
+    bin_path: /bin/dash
+    package_name: dash
   bash:
+    bin_path: /bin/bash
     package_name: bash
   dash:
+    bin_path: /bin/dash
     package_name: dash
-  ash:
+  "false":
+    bin_path: /bin/false
+  sh:
+    bin_path: /bin/sh
     package_name: dash
+  "true":
+    bin_path: /bin/true
   zsh:
+    bin_path: /bin/zsh
     package_name: zsh

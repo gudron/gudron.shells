@@ -1,7 +1,7 @@
 ---
 - name: Set shell properties
   ansible.builtin.set_fact:
-    shell_props: "{{ shells[shell] }}"
+    shell_props: "{{ shells_installer_catalog[shell] }}"
 
 - name: Add repository
   action: "{{ add_repository_module }}"
@@ -10,7 +10,6 @@
     state: present
   when:
     - shell_props.repository_name is defined
-    - shell not in ['true', 'false']
 
 - name: Install shell
   ansible.builtin.package:
@@ -18,13 +17,3 @@
     state: present
   when:
     - shell_props.package_name is defined
-    - ansible_distribution != 'Alpine'
-
-- name: Install shell
-  ansible.builtin.package:
-    name: "{{ shell_props.package_name }}"
-    state: present
-  when:
-    - shell_props.package_name is defined
-    - ansible_distribution == 'Alpine'
-    - shell_props.package_name != 'ash'

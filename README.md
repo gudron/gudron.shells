@@ -6,20 +6,56 @@ Ansible role for install operation system shell's
 Role Variables
 --------------
 
-### General variables
-  * `to_install: list`
-    List of shell's where the environment will be prepared.
+### Public variables
 
-    Currently supported: `bash`, `zsh`, `ash/dash`
+  * `to_install: list`
+    List of shells to install (and validate as supported).
+
+    Currently supported (as applicable per OS): `bash`, `dash`, `ash`,
+    `zsh`, `sh`, `true`, `false`. Requesting a shell that is missing
+    from the catalog of the target OS fails with an explicit error
+    listing the supported shells.
 
   Full example: [defaults/main.yml](defaults/main.yml).
+
+### Internal variables
+
+  * `shells_installer_catalog: dict`
+    Per-OS catalog of supported shells, defined in `vars/<OS>.yml`.
+    Each entry has the following schema:
+      * `bin_path: str` — absolute path of the shell binary
+        (mandatory);
+      * `package_name: str` — name of the package providing the shell.
+        Optional: entries without `package_name` describe shells
+        provided by the base system (service shells `true`/`false`,
+        busybox shells `ash`/`sh`/`dash` on Alpine); for them the role
+        performs no package installation and no repository setup;
+      * `repository_name: str` — repository description required only
+        when the package is not available in the default repositories
+        (e.g. `ash` from the Ubuntu universe component); the repository
+        is added via the OS-specific module in `add_repository_module`.
+
+  * `add_repository_module: str`
+    Module used to add a `repository_name` repository
+    (`apt_repository` on Debian/Ubuntu, `apk` on Alpine, `opkg` on
+    other Linux distributions).
+
+  * `ubuntu_mirror: str` (Ubuntu only)
+    Mirror URL used in `repository_name` records; resolves to
+    `ports.ubuntu.com` on non-x86 architectures.
+
+Distribution-specific catalog deviations:
+
+  * Ubuntu 26.04: the `ash` package does not exist in the 26.04
+    repositories, so the `ash` entry maps to the `dash` package (the
+    direct descendant of the original ash) with `bin_path: /bin/dash`.
+    On older Ubuntu releases `ash` is installed from the universe
+    component.
 
 Shells that are preinstalled in the base OS (for example, `bash` on
 minimal Ubuntu/Debian installations) are handled idempotently: the
 installation goes through `ansible.builtin.package` with
-`state: present`, so an already installed shell is a no-op. A missing
-`repository_name` does not break the installation — the repository
-task is skipped when `repository_name` is not defined.
+`state: present`, so an already installed shell is a no-op.
 
 Supported platforms
 -------------------
@@ -37,7 +73,7 @@ automated tests.
 Instalation
 -----------
 
-Add **gudron.sudo** role to your *requirements* file.
+Add **gudron.shells** role to your *requirements* file.
 
 ```yaml
   - src: git@github.com:gudron/gudron.shells.git

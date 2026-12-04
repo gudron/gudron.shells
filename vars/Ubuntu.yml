@@ -1,15 +1,27 @@
 ---
 add_repository_module: apt_repository
 
-shells:
+shells_installer_catalog:
+  ash:
+    bin_path: /bin/ash
+    package_name: ash
+    repository_name: >-
+      deb {{ ubuntu_mirror }} {{ ansible_distribution_release }} universe
   bash:
+    bin_path: /bin/bash
     package_name: bash
   dash:
+    bin_path: /bin/dash
     package_name: dash
-  ash:
-    package_name: ash
-    repository_name: "deb {{ ubuntu_mirror }} {{ ansible_distribution_release }} universe"
+  "false":
+    bin_path: /bin/false
+  sh:
+    bin_path: /bin/sh
+    package_name: dash
+  "true":
+    bin_path: /bin/true
   zsh:
+    bin_path: /bin/zsh
     package_name: zsh
 
 # archive.ubuntu.com serves only x86 packages; other architectures are

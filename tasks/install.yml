@@ -1,8 +1,22 @@
 ---
+- name: Assert requested shells are supported
+  ansible.builtin.assert:
+    that:
+      - shell in shells_installer_catalog
+    fail_msg: >-
+      Shell {{ shell }} is not supported on
+      {{ ansible_distribution }}. Supported shells:
+      {{ shells_installer_catalog.keys() | list | sort | join(', ') }}
+    success_msg: "Shell {{ shell }} is supported"
+  loop: "{{ to_install }}"
+  loop_control:
+    loop_var: shell
+    label: "{{ shell }}"
+
+# Service shells (entries without package_name) are skipped by the
+# guards inside install/install.yml
 - name: Include installation tasks for each shell
   ansible.builtin.include_tasks: "install/install.yml"
   loop: "{{ to_install }}"
-  when:
-    - shell not in ['true', 'false']
   loop_control:
     loop_var: shell
