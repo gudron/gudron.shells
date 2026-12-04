@@ -17,3 +17,12 @@
     state: present
   when:
     - shell_props.package_name is defined
+
+- name: Register shell binary in /etc/shells
+  ansible.builtin.lineinfile:
+    line: "{{ shell_props.bin_path }}"
+    path: /etc/shells
+    state: present
+  become: true
+  when:
+    - shell_props.package_name is defined
