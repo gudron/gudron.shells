@@ -12,7 +12,7 @@ Role Variables
     List of shells to install (and validate as supported).
 
     Currently supported (as applicable per OS): `bash`, `dash`, `ash`,
-    `zsh`, `sh`, `true`, `false`. Requesting a shell that is missing
+    `fish`, `zsh`, `sh`, `true`, `false`. Requesting a shell that is missing
     from the catalog of the target OS fails with an explicit error
     listing the supported shells.
 
@@ -32,8 +32,9 @@ Role Variables
         performs no package installation and no repository setup;
       * `repository_name: str` — repository description required only
         when the package is not available in the default repositories
-        (e.g. `ash` from the Ubuntu universe component); the repository
-        is added via the OS-specific module in `add_repository_module`.
+        (e.g. `ash` and `fish` from the Ubuntu universe component); the
+        repository is added via the OS-specific module in
+        `add_repository_module`.
 
   * `add_repository_module: str`
     Module used to add a `repository_name` repository
@@ -46,11 +47,19 @@ Role Variables
 
 Distribution-specific catalog deviations:
 
+  * Ubuntu: the `fish` package lives in the universe component, so its
+    catalog entry carries a `repository_name` enabling universe.
   * Ubuntu 26.04: the `ash` package does not exist in the 26.04
     repositories, so the `ash` entry maps to the `dash` package (the
     direct descendant of the original ash) with `bin_path: /bin/dash`.
     On older Ubuntu releases `ash` is installed from the universe
     component.
+
+After installation every package-backed shell (an entry with
+`package_name`) is registered in `/etc/shells`: the role
+idempotently ensures the entry `bin_path` is present in the file.
+Shells provided by the base system (entries without `package_name`)
+are not subject to this registration.
 
 Shells that are preinstalled in the base OS (for example, `bash` on
 minimal Ubuntu/Debian installations) are handled idempotently: the
@@ -69,6 +78,10 @@ following platforms:
 Legacy platforms still listed in `meta/main.yml` (Ubuntu 16.04/18.04,
 Debian 8/9, Alpine 3.11) are end-of-life and are no longer covered by
 automated tests.
+
+The `Alpine` and `OtherLinux` catalogs are maintained but not covered
+by the molecule matrix: entries for these platforms are verified
+statically (lint) only.
 
 Instalation
 -----------
