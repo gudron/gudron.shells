@@ -19,23 +19,26 @@
     - name: Gather facts about installed packages
       ansible.builtin.package_facts:
 
+    # Service shells and base-system shells have no package to check
     - name: Assert shell packages are installed
       ansible.builtin.assert:
         that:
-          - shells[shell].package_name in ansible_facts.packages
+          - shells_installer_catalog[shell].package_name in ansible_facts.packages
         fail_msg: >-
-          Package {{ shells[shell].package_name }} for shell {{ shell }}
-          is not installed
+          Package {{ shells_installer_catalog[shell].package_name }}
+          for shell {{ shell }} is not installed
         success_msg: >-
-          Package {{ shells[shell].package_name }} for shell {{ shell }}
-          is installed
+          Package {{ shells_installer_catalog[shell].package_name }}
+          for shell {{ shell }} is installed
       loop: "{{ checked_shells }}"
       loop_control:
         loop_var: shell
         label: "{{ shell }}"
+      when:
+        - shells_installer_catalog[shell].package_name is defined
 
-    - name: Run each installed shell with a no-op command
-      ansible.builtin.command: "{{ shells[item].package_name }} -c true"
+    - name: Run each shell binary with a no-op command
+      ansible.builtin.command: "{{ shells_installer_catalog[item].bin_path }} -c true"
       loop: "{{ checked_shells }}"
       register: shell_runs
       changed_when: false
